@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Redline Records</title>
+
+    <style>
+
+        /* =========================
+           GENERAL PAGE SETTINGS
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background-color: black;
+
+            color: white;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           MAIN BACKGROUND
+        ========================= */
+
+        .page {
+
+            position: relative;
+
+            width: 100%;
+            min-height: 100vh;
+
+            /*
+            Make sure this image is in the
+            SAME folder as your HTML file.
+            */
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.15),
+                    rgba(0, 0, 0, 0.40)
+                ),
+                url("redline_records_racing_emblem.png");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: flex-end;
+
+            padding: 40px 20px 120px 20px;
+        }
+
+
+        /* =========================
+           WEBSITE TITLE
+        ========================= */
+
+        .title {
+
+            position: absolute;
+
+            top: 25px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 90%;
+
+            text-align: center;
+
+            text-shadow:
+                0 3px 15px black;
+        }
+
+        .title h1 {
+
+            font-size: clamp(
+                2rem,
+                6vw,
+                4.5rem
+            );
+
+            letter-spacing: 5px;
+
+            text-transform: uppercase;
+        }
+
+        .title p {
+
+            margin-top: 8px;
+
+            font-size: 1rem;
+
+            opacity: 0.85;
+        }
+
+
+        /* =========================
+           SONG AREA
+        ========================= */
+
+        .song-panel {
+
+            width: min(
+                900px,
+                96%
+            );
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            z-index: 5;
+        }
+
+
+        /* =========================
+           SONG BUTTONS
+        ========================= */
+
+        .song-card {
+
+            background:
+                rgba(
+                    10,
+                    10,
+                    10,
+                    0.80
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.25
+                );
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            min-height: 150px;
+
+            cursor: pointer;
+
+            text-align: center;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            backdrop-filter:
+                blur(8px);
+
+            transition:
+                transform 0.25s,
+                background 0.25s,
+                border-color 0.25s,
+                box-shadow 0.25s;
+
+            box-shadow:
+                0 10px 35px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.50
+                );
+        }
+
+
+        /* Song hover effect */
+
+        .song-card:hover {
+
+            transform:
+                translateY(-8px);
+
+            background:
+                rgba(
+                    20,
+                    20,
+                    20,
+                    0.95
+                );
+
+            border-color:
+                #ff2020;
+
+            box-shadow:
+                0 0 25px
+                rgba(
+                    255,
+                    0,
+                    0,
+                    0.45
+                );
+        }
+
+
+        /* Currently playing song */
+
+        .song-card.active {
+
+            border-color:
+                #ff2020;
+
+            box-shadow:
+                0 0 30px
+                rgba(
+                    255,
+                    0,
+                    0,
+                    0.65
+                );
+        }
+
+
+        /* Track number */
+
+        .song-number {
+
+            color:
+                #ff2424;
+
+            font-size:
+                0.85rem;
+
+            letter-spacing:
+                3px;
+
+            margin-bottom:
+                10px;
+
+            text-transform:
+                uppercase;
+        }
+
+
+        /* Song title */
+
+        .song-card h2 {
+
+            font-size:
+                1.4rem;
+
+            margin-bottom:
+                8px;
+        }
+
+
+        /* Song description */
+
+        .song-card p {
+
+            font-size:
+                0.9rem;
+
+            opacity:
+                0.70;
+        }
+
+
+        /* =========================
+           MUSIC PLAYER
+        ========================= */
+
+        .player {
+
+            position:
+                fixed;
+
+            left:
+                50%;
+
+            bottom:
+                20px;
+
+            transform:
+                translateX(-50%)
+                translateY(130px);
+
+            width:
+                min(
+                    700px,
+                    92%
+                );
+
+            background:
+                rgba(
+                    8,
+                    8,
+                    8,
+                    0.96
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.15
+                );
+
+            border-radius:
+                15px;
+
+            padding:
+                14px 18px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            opacity:
+                0;
+
+            transition:
+                0.35s ease;
+
+            z-index:
+                100;
+
+            box-shadow:
+                0 10px 40px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.70
+                );
+        }
+
+
+        /* Player becomes visible */
+
+        .player.show {
+
+            transform:
+                translateX(-50%)
+                translateY(0);
+
+            opacity:
+                1;
+        }
+
+
+        /* Song information */
+
+        .player-info {
+
+            min-width:
+                170px;
+        }
+
+        .player-info strong {
+
+            display:
+                block;
+
+            margin-bottom:
+                4px;
+        }
+
+        .player-info span {
+
+            font-size:
+                0.8rem;
+
+            color:
+                #ff3030;
+        }
+
+
+        /* Browser audio controls */
+
+        audio {
+
+            width:
+                100%;
+        }
+
+
+        /* =========================
+           MOBILE VERSION
+        ========================= */
+
+        @media
+        (max-width: 760px) {
+
+            .page {
+
+                padding-top:
+                    140px;
+
+                padding-bottom:
+                    160px;
+
+                align-items:
+                    center;
+            }
+
+            .song-panel {
+
+                grid-template-columns:
+                    1fr;
+
+                max-width:
+                    500px;
+            }
+
+            .song-card {
+
+                min-height:
+                    110px;
+            }
+
+            .player {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    stretch;
+            }
+
+            .player-info {
+
+                text-align:
+                    center;
+
+                min-width:
+                    auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         MAIN WEBSITE
+    ========================== -->
+
+    <main class="page">
+
+
+        <!-- Website title -->
+
+        <header class="title">
+
+            <h1>
+                Redline Records
+            </h1>
+
+            <p>
+                Music Driven.
+                Built for Speed.
+            </p>
+
+        </header>
+
+
+
+        <!-- =====================
+             SONG BUTTONS
+        ====================== -->
+
+        <section class="song-panel">
+
+
+            <!-- SONG 1 -->
+
+            <div
+                class="song-card"
+                data-title="Full Throttle"
+                data-file="Full Throttle.mp3"
+            >
+
+                <div class="song-number">
+                    Track 01
+                </div>
+
+                <h2>
+                    Full Throttle
+                </h2>
+
+                <p>
+                    Click to Play
+                </p>
+
+            </div>
+
+
+
+            <!-- SONG 2 -->
+
+            <div
+                class="song-card"
+                data-title="Redline on First"
+                data-file="Redline on First.mp3"
+            >
+
+                <div class="song-number">
+                    Track 02
+                </div>
+
+                <h2>
+                    Redline on First
+                </h2>
+
+                <p>
+                    Click to Play
+                </p>
+
+            </div>
+
+
+
+            <!-- SONG 3 -->
+
+            <div
+                class="song-card"
+                data-title="Turbo en la Calle"
+                data-file="Turbo en la Calle.mp3"
+            >
+
+                <div class="song-number">
+                    Track 03
+                </div>
+
+                <h2>
+                    Turbo en la Calle
+                </h2>
+
+                <p>
+                    Click to Play
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         AUDIO PLAYER
+    ========================== -->
+
+    <div
+        class="player"
+        id="player"
+    >
+
+        <div class="player-info">
+
+            <strong id="nowPlaying">
+                Select a Track
+            </strong>
+
+            <span>
+                REDLINE RECORDS
+            </span>
+
+        </div>
+
+
+        <audio
+            id="audioPlayer"
+            controls
+            preload="metadata"
+        >
+
+            Your browser does not
+            support HTML audio.
+
+        </audio>
+
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /*
+        Find all of our song cards.
+        */
+
+        const songCards =
+            document.querySelectorAll(
+                ".song-card"
+            );
+
+
+        /*
+        Find the audio player.
+        */
+
+        const audioPlayer =
+            document.getElementById(
+                "audioPlayer"
+            );
+
+
+        /*
+        Find the player container.
+        */
+
+        const player =
+            document.getElementById(
+                "player"
+            );
+
+
+        /*
+        Find the song title area.
+        */
+
+        const nowPlaying =
+            document.getElementById(
+                "nowPlaying"
+            );
+
+
+
+        /*
+        Add a click event to
+        every song.
+        */
+
+        songCards.forEach(
+            (card) => {
+
+                card.addEventListener(
+                    "click",
+                    () => {
+
+
+                        /*
+                        Get song information
+                        from the HTML.
+                        */
+
+                        const songFile =
+                            card.dataset.file;
+
+                        const songTitle =
+                            card.dataset.title;
+
+
+
+                        /*
+                        Remove the active
+                        effect from every
+                        song card.
+                        */
+
+                        songCards.forEach(
+                            (song) => {
+
+                                song.classList.remove(
+                                    "active"
+                                );
+
+                            }
+                        );
+
+
+
+                        /*
+                        Highlight the
+                        selected song.
+                        */
+
+                        card.classList.add(
+                            "active"
+                        );
+
+
+
+                        /*
+                        Show the audio
+                        player.
+                        */
+
+                        player.classList.add(
+                            "show"
+                        );
+
+
+
+                        /*
+                        Update song title.
+                        */
+
+                        nowPlaying.textContent =
+                            songTitle;
+
+
+
+                        /*
+                        Load the selected
+                        MP3 file.
+                        */
+
+                        audioPlayer.src =
+                            songFile;
+
+
+
+                        /*
+                        Start playing.
+                        */
+
+                        audioPlayer.play()
+                            .catch(
+                                error => {
+
+                                    console.log(
+                                        "Audio could not start:",
+                                        error
+                                    );
+
+                                }
+                            );
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /*
+        When a song finishes,
+        remove the highlight.
+        */
+
+        audioPlayer.addEventListener(
+            "ended",
+            () => {
+
+                songCards.forEach(
+                    card => {
+
+                        card.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
